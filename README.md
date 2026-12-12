@@ -2,6 +2,21 @@
 
 Can a physics-informed model predict the voltage of a single proton exchange membrane (PEM) electrolyzer cell more accurately than a calibrated physics baseline on later measurements?
 
+## Phase 7 · Run the voltage explorer
+
+[Dashboard screenshot](preview.png) · [Tamil walkthrough and Windows setup](PHASE7.md) · [Streamlit code](app.py)
+
+From the repository root, use Python 3.12 in a virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Start at Cycle 7, step 21 or enter a custom current from 0.1 to 3 A. The app loads the bundled PEM2 model snapshot and the 60 recorded test points. No dataset download or training is required. Local retraining leaves the demo snapshot unchanged.
+
+![PEM2 voltage explorer showing the three model predictions and measured voltage](preview.png)
+
 ## Phases 5 and 6 · Neural networks and test results
 
 [Training walkthrough in Tamil](PHASE5.md) · [Comparison in Tamil](PHASE6.md) · [60 predictions](pem2_results.csv)
@@ -42,9 +57,9 @@ Confirm dataset provenance, usage rights, timestamps, cell identity, active area
 
 [Background on cell voltage and losses](https://www.mdpi.com/1996-1073/16/8/3379)
 
-## Run locally with Python 3.9+
+## Reproduce training and evaluation with Python 3.12
 
-From the repository root, run the following commands. Phases 4–6 and the test suite require NumPy. Skip the download when the processed CSVs already exist.
+From the repository root, run the following commands. The full test suite also imports the Streamlit app. Skip the download when the processed CSVs already exist.
 
 ```sh
 python -m pip install -r requirements.txt
