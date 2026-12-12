@@ -72,6 +72,26 @@ def main():
     models, records = load_demo()
     st.html('<div class="kicker">PEM-PHYSICSML &nbsp; / &nbsp; PEM2</div>')
     st.title("Voltage explorer")
+    st.write("At about 1 A, this cell needed 1.688 V at first and 1.754 V by cycle 8. "
+             "Can the last reading help predict the next one?")
+    with st.expander("See how the voltage changed"):
+        with (ROOT / "sweeps.csv").open(encoding="utf8", newline="") as source:
+            sample = [{"cycle": int(r["cycle"]), "voltage": float(r["voltage_V"])}
+                      for r in csv.DictReader(source)
+                      if r["cell"] == "PEM2" and r["step"] == "21"]
+        history = alt.Chart(alt.Data(values=sample)).mark_line(
+            color=COLORS[0], point=True, strokeWidth=3).encode(
+            x=alt.X("cycle:O", title="PEM2 cycle at about 1 A", axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("voltage:Q", title="Measured voltage (V)", scale=alt.Scale(zero=False)),
+            tooltip=[alt.Tooltip("cycle:O", title="Cycle"),
+                     alt.Tooltip("voltage:Q", title="Voltage (V)", format=".5f")])
+        st.altair_chart(history.properties(height=190), use_container_width=True)
+        st.write("Across four cells, using the last reading at the same step gave the "
+                 "lowest average error, **9.89 mV**. A curve fitted to all earlier readings "
+                 "averaged **29.88 mV**. Adding a neural network to the last reading gave **12.22 mV**.")
+        st.markdown("We updated the history after each cycle. The original PEM2 demo below keeps "
+                   "its models fixed. [Open the Python notebook](https://github.com/Dinesh0401/"
+                   "PEM-PhysicsML/blob/main/PEM_Experiments.ipynb)")
     mode = st.radio("Input mode", ["Recorded reading", "Custom current"],
                     horizontal=True, label_visibility="collapsed")
     sweep = []
