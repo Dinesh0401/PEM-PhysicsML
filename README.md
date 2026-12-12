@@ -2,6 +2,12 @@
 
 Can a physics-informed model predict the voltage of a single proton exchange membrane (PEM) electrolyzer cell more accurately than a calibrated physics baseline on later measurements?
 
+## Phase 3 · Experimental readings
+
+[Short Tamil notes](PHASE3.md) · [Data script](prepare_iv.py) · [Source and licence](https://doi.org/10.17632/93jz2rgy4d.2)
+
+Run `python prepare_iv.py --download` once with curl available, then `python -m unittest`. Start with PEM2 in `data/processed/train.csv`. The data script uses amperes. The Phase 2 model needs current density, so check the active area before connecting them.
+
 ## Phase 2 · Single-cell electrochemistry
 
 [Read the Tamil walkthrough and worked example](PHASE2.md) · [Model](physics.py) · [Tests](test_physics.py)
