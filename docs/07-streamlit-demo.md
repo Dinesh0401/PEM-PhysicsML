@@ -31,7 +31,7 @@ Terminal காட்டும் Local URL-ஐ browser-ல் திறங்�
 
 PINN கணக்கு சுமார் (1.75451 − 1.72454) × 1000 = +29.97 mV. Positive என்றால் prediction குறைவு. App full precision-ல் கணக்கிட்டு display-க்கு round பண்ணும்.
 
-![Recorded reading in the Streamlit dashboard](preview.png)
+![Recorded reading in the Streamlit dashboard](screenshots/voltage-explorer.png)
 
 ## 3. Custom current முயற்சி பண்ணுங்க
 
@@ -43,10 +43,10 @@ PINN கணக்கு சுமார் (1.75451 − 1.72454) × 1000 = +29.9
 
 ## 4. Code எப்படி வேலை செய்கிறது?
 
-1. [app.py](app.py) saved weights-ஐ [pem2_weights.json](pem2_weights.json) file-லிருந்து படிக்கிறது. இந்த snapshot Phase 5-ன் curve coefficients, scaling, மூன்று seeds-ன் NN மற்றும் PINN parameters வைத்திருக்கும்.
-2. [networks.py](networks.py) உள்ள predict function current-ஐ வைத்து predictions கணக்கிடுகிறது. Recorded readings-க்கு [pem2_results.csv](pem2_results.csv) measured voltage கொடுக்கிறது. அந்த voltage model input-க்கு போகாது.
+1. [app.py](../app.py) saved weights-ஐ [pem2_weights.json](../models/pem2_weights.json) file-லிருந்து படிக்கிறது. இந்த snapshot Phase 5-ன் curve coefficients, scaling, மூன்று seeds-ன் NN மற்றும் PINN parameters வைத்திருக்கும்.
+2. [neural_models.py](../src/neural_models.py) உள்ள predict function current-ஐ வைத்து predictions கணக்கிடுகிறது. Recorded readings-க்கு [pem2_results.csv](../data/pem2_results.csv) measured voltage கொடுக்கிறது. அந்த voltage model input-க்கு போகாது.
 3. App fixed Phase 6 results-ஐ reproduce பண்ணும். Local training மறுபடியும் run பண்ணினாலும் இந்த snapshot தானாக மாறாது. Dataset download, retraining எதுவும் demo-க்கு தேவையில்லை.
 
 **Review answer** · “I built a Streamlit app to compare three voltage predictions for one PEM cell. A user can inspect a recorded sweep or enter a current. If a measurement is available, the app shows the signed prediction error. On the two test sweeps, repeating the prior sweep was more accurate than any of the current-only models.”
 
-**Scope** · PEM2 மட்டும், சுமார் 0.1–3 A. இது ஒரு research demo. Active area, temperature மற்றும் gas pressures verify ஆகவில்லை. [Phase 6 comparison](PHASE6.md) முழு முடிவுகளைக் காட்டுகிறது.
+**Scope** · PEM2 மட்டும், சுமார் 0.1–3 A. இது ஒரு research demo. Active area, temperature மற்றும் gas pressures verify ஆகவில்லை. [Phase 6 comparison](06-model-comparison.md) முழு முடிவுகளைக் காட்டுகிறது.

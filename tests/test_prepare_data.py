@@ -1,7 +1,7 @@
 import io
 import unittest
 
-from prepare_iv import aggregate, common_sweep, split
+from src.prepare_data import aggregate, common_sweep, split
 
 
 class DataTests(unittest.TestCase):

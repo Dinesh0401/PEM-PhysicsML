@@ -8,8 +8,8 @@ from unittest.mock import patch
 
 import numpy as np
 
-from compare import compare
-from networks import loss_grad, predict, train_models
+from src.evaluate_models import compare
+from src.neural_models import loss_grad, predict, train_models
 
 
 def sweep(folder, file, cycles, offset=0):
@@ -46,7 +46,7 @@ class NetworkTests(unittest.TestCase):
         self.assertGreater(informed, plain)
         self.assertFalse(np.allclose(grad, informed_grad))
 
-    @patch("networks.EPOCHS", 50)
+    @patch("src.neural_models.EPOCHS", 50)
     def test_training_only_needs_train_file(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
@@ -58,7 +58,7 @@ class NetworkTests(unittest.TestCase):
             self.assertFalse(np.allclose(a["NN"], a["PINN"]))
             self.assertAlmostEqual(predict(a, [1.])["curve"][0], 1.7)
 
-    @patch("networks.EPOCHS", 50)
+    @patch("src.neural_models.EPOCHS", 50)
     def test_test_labels_cannot_change_any_prediction(self):
         with TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             folder = Path(tmp)

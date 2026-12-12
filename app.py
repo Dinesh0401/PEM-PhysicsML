@@ -7,7 +7,7 @@ import altair as alt
 import numpy as np
 import streamlit as st
 
-from networks import predict
+from src.neural_models import predict
 
 ROOT = Path(__file__).resolve().parent
 LABELS = {"curve": "Physics curve", "NN": "Neural network", "PINN": "Physics-informed NN"}
@@ -16,8 +16,8 @@ INK = "#132e42"
 
 
 def load_demo():
-    weights = json.loads((ROOT / "pem2_weights.json").read_text(encoding="utf8"))
-    with (ROOT / "pem2_results.csv").open(encoding="utf8", newline="") as stream:
+    weights = json.loads((ROOT / "models" / "pem2_weights.json").read_text(encoding="utf8"))
+    with (ROOT / "data" / "pem2_results.csv").open(encoding="utf8", newline="") as stream:
         records = list(csv.DictReader(stream))
     return {k: np.array(v) for k, v in weights.items()}, records
 
@@ -75,7 +75,7 @@ def main():
     st.write("At about 1 A, this cell needed 1.688 V at first and 1.754 V by cycle 8. "
              "Can the last reading help predict the next one?")
     with st.expander("See how the voltage changed"):
-        with (ROOT / "sweeps.csv").open(encoding="utf8", newline="") as source:
+        with (ROOT / "data" / "sweeps.csv").open(encoding="utf8", newline="") as source:
             sample = [{"cycle": int(r["cycle"]), "voltage": float(r["voltage_V"])}
                       for r in csv.DictReader(source)
                       if r["cell"] == "PEM2" and r["step"] == "21"]
@@ -91,7 +91,7 @@ def main():
                  "averaged **29.88 mV**. Adding a neural network to the last reading gave **12.22 mV**.")
         st.markdown("We updated the history after each cycle. The original PEM2 demo below keeps "
                    "its models fixed. [Open the Python notebook](https://github.com/Dinesh0401/"
-                   "PEM-PhysicsML/blob/main/PEM_Experiments.ipynb)")
+                   "PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb)")
     mode = st.radio("Input mode", ["Recorded reading", "Custom current"],
                     horizontal=True, label_visibility="collapsed")
     sweep = []
@@ -136,7 +136,7 @@ def main():
                  "41 mV absolute error. Copying the same step from Cycle 6 averaged 19.95 mV "
                  "when that earlier measurement was available.")
         st.download_button("Download 60 test readings and predictions",
-                           (ROOT / "pem2_results.csv").read_bytes(), "pem2_results.csv", "text/csv")
+                           (ROOT / "data" / "pem2_results.csv").read_bytes(), "pem2_results.csv", "text/csv")
     st.caption("PEM2 research demo · [Nguyen et al., Mendeley Data V2](https://doi.org/10.17632/93jz2rgy4d.2) "
                "· [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · Selected steps with model predictions")
 

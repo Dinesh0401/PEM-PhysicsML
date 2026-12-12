@@ -1,6 +1,6 @@
 # Phase 2 · ஒரு PEM cell-க்கு ஏன் கூடுதல் voltage தேவை?
 
-[Phase 1](PHASE1.md) · [Python model](physics.py) · [Tests](test_physics.py)
+[Phase 1](01-voltage-basics.md) · [Python model](../src/electrochemistry.py) · [Tests](../tests/test_electrochemistry.py)
 
 ஒரே cell-ல் 50 A current கொடுக்கிறோம். Active area 50 cm². Temperature 25 °C. Hydrogen, oxygen இரண்டுக்கும் அவற்றின் பக்கத்தில் partial pressure தலா 1 bar absolute. இந்த நிலையில் voltage எவ்வளவு இருக்கும் என்பதை கையால் கணக்கிட்டு code-ல் சரிபார்ப்போம். எல்லா example parameters-ம் பயிற்சிக்காகத் தேர்ந்தெடுத்தவை.
 
@@ -77,7 +77,7 @@ $$V_{cell}=E_{rev}+\eta_{an}+\eta_{ca}+\eta_{ohm}$$
 
 **1.22884 + 0.47378 + 0.15000 = 1.85262 V.** Phase 1 estimate 1.70 V. இரண்டுக்கும் இடையே 152.62 mV வித்தியாசம். இது இரண்டு estimates-ன் difference. Prediction error கணக்கிட அதே conditions-ல் எடுத்த measurement தேவை.
 
-![Current density versus cell voltage and its components](polarization.svg)
+![Current density versus cell voltage and its components](figures/polarization.svg)
 
 Graph-ல் x = 1 என்ற இடத்தில் மேலே போங்க. Purple line மாறவில்லை, ஏனெனில் temperature, pressure மாறவில்லை. Orange curve முதலில் வேகமாக உயர்ந்து பிறகு மெதுவாக உயர்கிறது. Green line-ன் slope ASR. மூன்றின் கூட்டுத்தொகை blue line. இதுதான் இந்த model-ன் polarization curve.
 
@@ -86,10 +86,10 @@ Graph-ல் x = 1 என்ற இடத்தில் மேலே போங�
 Repository root-ல் Windows terminal திறந்து இந்த commands run பண்ணுங்க.
 
 ```powershell
-py physics.py
+py -m src.electrochemistry
 py -m unittest -v
-py -c "from physics import cell_voltage as v; print(v(1)); print(v(1).total)"
-py -c "from physics import cell_voltage as v; print(1000*(v(1,h2_bar=2).total-v(1).total))"
+py -c "from src.electrochemistry import cell_voltage as v; print(v(1)); print(v(1).total)"
+py -c "from src.electrochemistry import cell_voltage as v; print(1000*(v(1,h2_bar=2).total-v(1).total))"
 ```
 
 1. `cell_voltage` input units-க்கான basic checks பண்ணும். Numeric input மட்டும் வைத்து units சரிதானா என்று கண்டுபிடிக்க முடியாது.

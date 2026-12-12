@@ -1,6 +1,6 @@
 # Phase 5 · Neural network-க்கு physics எப்படி சொல்லிக்கொடுப்பது?
 
-[Training code](networks.py) · [Phase 4 equation](PHASE4.md) · [Phase 6 results](PHASE6.md)
+[Training code](../src/neural_models.py) · [Phase 4 equation](04-curve-calibration.md) · [Phase 6 results](06-model-comparison.md)
 
 ## 1. Model எதைப் பார்க்கும்?
 
@@ -32,7 +32,7 @@ Plain NN-க்கு λ = 0. PINN-க்கு λ = 0.1. இதுதான் 
 
 ## 4. Run and check
 
-Phase 3 CSVs மற்றும் NumPy இருந்தால் repo root-ல் `py networks.py` run பண்ணுங்க. ஒவ்வொரு model-க்கும் seeds 0, 1, 2 வைத்து மூன்று முறை train பண்ணி predictions-ஐ average செய்கிறோம். Full-batch Adam, learning rate 0.01, 2,500 updates per run. Training முடிந்த பிறகு weights, scaling மற்றும் curve coefficients `data/processed/pem2_models.npz`-ல் இருக்கும்.
+Phase 3 CSVs மற்றும் NumPy இருந்தால் repo root-ல் `py -m src.neural_models` run பண்ணுங்க. ஒவ்வொரு model-க்கும் seeds 0, 1, 2 வைத்து மூன்று முறை train பண்ணி predictions-ஐ average செய்கிறோம். Full-batch Adam, learning rate 0.01, 2,500 updates per run. Training முடிந்த பிறகு weights, scaling மற்றும் curve coefficients `data/processed/pem2_models.npz`-ல் இருக்கும்.
 
 | Cycle 6 validation · 30 readings | MAE (mV) | RMSE (mV) |
 |---|---:|---:|

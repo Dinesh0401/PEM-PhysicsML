@@ -6,7 +6,7 @@ import numpy as np
 from streamlit.testing.v1 import AppTest
 
 from app import load_demo
-from networks import predict
+from src.neural_models import predict
 
 
 class DemoTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class DemoTests(unittest.TestCase):
             np.testing.assert_allclose(predictions, reference, atol=1e-8, rtol=0)
 
     def demo(self):
-        app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=15)
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15)
         app.run()
         self.assertFalse(app.exception)
         return app

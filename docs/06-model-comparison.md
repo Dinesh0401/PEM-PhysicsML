@@ -1,6 +1,6 @@
 # Phase 6 · எந்த model அடுத்த இரண்டு sweeps-ல் சரியாக predict பண்ணியது?
 
-[Comparison code](compare.py) · [60 predictions](pem2_results.csv) · [Training notes](PHASE5.md)
+[Comparison code](../src/evaluate_models.py) · [60 predictions](../data/pem2_results.csv) · [Training notes](05-neural-networks.md)
 
 ## 1. Comparison எப்படி பண்ணினோம்?
 
@@ -19,7 +19,7 @@ Cycles 7, 8-ல் தலா 30 PEM2 readings. Phase 5 weights-ஐ மாற்�
 
 All values in mV. MAE என்பது absolute error-ன் average. RMSE பெரிய errors-க்கு அதிக weight கொடுக்கும். Overall RMSE எல்லா 60 squared errors-ஐயும் சேர்த்துக் கணக்கிட்டது.
 
-![Test error and PINN underprediction by current](comparison.svg)
+![Test error and PINN underprediction by current](figures/comparison.svg)
 
 ## 3. ஒரு reading கையால் பார்ப்போம்
 
@@ -38,7 +38,7 @@ PINN-க்கும் plain NN-க்கும் MAE வித்தியா
 
 ## 5. Reproduce
 
-Phase 5 முடிந்ததும் `py compare.py` run பண்ணுங்க. `data/processed/pem2_scores.csv`-ல் metrics, `data/processed/pem2_test_predictions.csv`-ல் raw predictions கிடைக்கும். GitHub-ல் உள்ள [results](pem2_results.csv) 8 decimal places-க்கு rounded. `py -m unittest -v` மூலம் gradient மற்றும் split checks run பண்ணலாம்.
+Phase 5 முடிந்ததும் `py -m src.evaluate_models` run பண்ணுங்க. `data/processed/pem2_scores.csv`-ல் metrics, `data/processed/pem2_test_predictions.csv`-ல் raw predictions கிடைக்கும். GitHub-ல் உள்ள [results](../data/pem2_results.csv) 8 decimal places-க்கு rounded. `py -m unittest -v` மூலம் gradient மற்றும் split checks run பண்ணலாம்.
 
 **Review answer** · “On two later sweeps, adding the physics loss barely changed the error. Repeating the last available sweep was more accurate when prior measurements were available. The current-only networks underestimated voltage at every test point.”
 

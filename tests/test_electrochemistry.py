@@ -1,6 +1,6 @@
 import unittest
 
-from physics import cell_voltage
+from src.electrochemistry import cell_voltage
 
 
 class PhysicsTests(unittest.TestCase):

@@ -1,4 +1,4 @@
-"""Rebuild Phase 3 from Nguyen et al., Mendeley Data V2. See PHASE3.md."""
+"""Rebuild Phase 3 from Nguyen et al., Mendeley Data V2. See docs/03-data-preparation.md."""
 import argparse
 import csv
 import hashlib

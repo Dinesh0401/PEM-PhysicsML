@@ -4,7 +4,7 @@
 
 ## 1. ஒரு cell, ஒரு input
 
-[Phase 3 data](PHASE3.md) லிருந்து PEM2 மட்டும் எடுத்தோம். Initial முதல் Cycle 5 வரை 180 readings வைத்து fit பண்ணினோம். Cycle 6-ன் 30 readings வைத்து check பண்ணினோம். இந்த script Cycles 7–8-ஐ படிக்காது.
+[Phase 3 data](03-data-preparation.md) லிருந்து PEM2 மட்டும் எடுத்தோம். Initial முதல் Cycle 5 வரை 180 readings வைத்து fit பண்ணினோம். Cycle 6-ன் 30 readings வைத்து check பண்ணினோம். இந்த script Cycles 7–8-ஐ படிக்காது.
 
 Current I amperes-ல் இருக்கு. Phase 2-ன் current density-க்கு active area தேவை. Area, temperature, gas partial pressures உறுதியாகாததால் இங்கே current மட்டும் பயன்படுத்துறோம்.
 
@@ -22,7 +22,7 @@ $$\hat V = a + b\ln(I / 1\,\mathrm{A}) + rI$$
 
 **1 A எடுத்தால்** ln(1) = 0. எனவே 1.622582 + 0.103620 = **1.726202 V**.
 
-[Phase 2](PHASE2.md) asinh term-க்கு large argument-ல் asinh(x) ≈ ln(2x). ஒரே cell-ல் area constant என்றால் log term-ன் area contribution-ஐ offset-ல் சேர்க்கலாம். Ohmic term j × ASR = I × (ASR / area). இதை வைத்து ஒரு simplified curve எடுத்தோம். இந்த approximation முழு range-லும் சரியாக இருக்குமா என்பது தெரியாது. Fitted coefficients மூலம் தனியாக reversible voltage, membrane resistance அல்லது electrode properties கண்டுபிடிக்க முடியாது. சுமார் 0.1–3 A வரையிலான PEM2 sweep-க்கு மட்டும் பயன்படுத்துங்க. I = 0-ல் logarithm வரையறுக்கப்படவில்லை.
+[Phase 2](02-electrochemistry.md) asinh term-க்கு large argument-ல் asinh(x) ≈ ln(2x). ஒரே cell-ல் area constant என்றால் log term-ன் area contribution-ஐ offset-ல் சேர்க்கலாம். Ohmic term j × ASR = I × (ASR / area). இதை வைத்து ஒரு simplified curve எடுத்தோம். இந்த approximation முழு range-லும் சரியாக இருக்குமா என்பது தெரியாது. Fitted coefficients மூலம் தனியாக reversible voltage, membrane resistance அல்லது electrode properties கண்டுபிடிக்க முடியாது. சுமார் 0.1–3 A வரையிலான PEM2 sweep-க்கு மட்டும் பயன்படுத்துங்க. I = 0-ல் logarithm வரையறுக்கப்படவில்லை.
 
 ## 3. Cycle 6 result
 
@@ -47,12 +47,12 @@ MAE என்பது error-ன் sign-ஐ நீக்கி எடுத்�
 
 ```powershell
 py -m pip install -r requirements.txt
-py prepare_iv.py --download
-py calibrate.py
+py -m src.prepare_data --download
+py -m src.calibrate_curve
 py -m unittest
 ```
 
-Phase 3 CSVs இருந்தால் download command skip பண்ணுங்க. Raw ZIP மட்டும் இருந்தால் `py prepare_iv.py` போதும். எல்லா 30 predictions-ம் `data/processed/pem2_validation.csv`-ல் இருக்கும்.
+Phase 3 CSVs இருந்தால் download command skip பண்ணுங்க. Raw ZIP மட்டும் இருந்தால் `py -m src.prepare_data` போதும். எல்லா 30 predictions-ம் `data/processed/pem2_validation.csv`-ல் இருக்கும்.
 
 **Review answer** · “I fitted a three-parameter curve to 180 PEM2 readings. On the next sweep, it underestimated voltage by 21.12 mV on average. Reusing the previous sweep gave a smaller error of 4.87 mV, so I would keep that comparison for future models.”
 

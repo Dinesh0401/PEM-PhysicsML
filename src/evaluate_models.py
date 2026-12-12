@@ -3,8 +3,8 @@ import csv
 
 import numpy as np
 
-from calibrate import readings, scores
-from networks import FOLDER, predict
+from src.calibrate_curve import readings, scores
+from src.neural_models import FOLDER, predict
 
 
 def compare(folder=FOLDER):

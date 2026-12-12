@@ -3,7 +3,7 @@ from pathlib import Path
 
 import numpy as np
 
-from calibrate import features, fit, readings, scores
+from src.calibrate_curve import features, fit, readings, scores
 
 SEEDS = (0, 1, 2)
 EPOCHS = 2500

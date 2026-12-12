@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from calibrate import features, fit, readings, run, scores
+from src.calibrate_curve import features, fit, readings, run, scores
 
 
 class CalibrationTests(unittest.TestCase):

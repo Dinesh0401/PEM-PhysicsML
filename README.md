@@ -2,92 +2,81 @@
 
 **Can the last voltage reading help predict the next one?**
 
-At about 1 A, one PEM electrolyzer cell needed 1.688 V initially and 1.754 V by the eighth cycle. We tested five ways to estimate the next voltage.
+[**Launch live demo**](https://pem-physicsml.streamlit.app/) · [**Experiments Notebook**](notebooks/Experiments.ipynb) · [**Run in Colab**](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb) · [Screenshots](docs/screenshots/) · [Tamil notes](docs/)
 
-[Try the app](https://pem-physicsml.streamlit.app/) · [Read the Python notebook with Tamil notes](PEM_Experiments.ipynb) · [Run in Colab](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/PEM_Experiments.ipynb)
+A proton exchange membrane (PEM) electrolyzer uses electricity to split water into hydrogen and oxygen. At about 1 A, the same cell needed **1.688 V** at the start of the study and **1.754 V** by cycle 8. We compared five ways to predict the next voltage at a similar current.
 
-## Phases 8–10 · The previous reading helped
+[![Open the live PEM2 voltage explorer with three predictions, a measured voltage and signed errors](docs/screenshots/voltage-explorer.png)](https://pem-physicsml.streamlit.app/)
 
-Across four cells, the lowest mean absolute error came from repeating the previous reading at the same sweep step. We updated the history before predicting each cycle from 3 through 8, with 30 measurements per cell per cycle. Each method made 720 predictions.
+## Try it in 30 seconds
 
-| Method | Average absolute error |
+1. Open the [live app](https://pem-physicsml.streamlit.app/) and expand **See how the voltage changed**. Follow the readings at about 1 A.
+2. Select **Cycle 7, step 21**. The measured voltage was 1.75451 V. The physics-informed network predicted 1.72454 V, about 30 mV low.
+3. Switch to **Custom current** and enter 1 A. Turn on **Zoom in on model differences** to see where the three curves disagree.
+
+[History graph](docs/screenshots/voltage-history.png) · [Model differences](docs/screenshots/model-differences.png) · [Custom current](docs/screenshots/custom-current.png) · [Mobile view](docs/screenshots/mobile.png)
+
+## What worked best?
+
+**Repeating the previous reading had the lowest average error, 9.89 mV.** For each cell, we used the readings available before the next cycle. Each method made 720 predictions across four cells, six cycles and 30 steps per cycle. Lower mean absolute error (MAE) is better.
+
+| Next-cycle prediction method | MAE |
 |---|---:|
-| Last reading | **9.89 mV** |
-| Curve fitted to the last sweep | 10.13 mV |
-| Last reading + neural correction | 12.22 mV |
-| Last curve + neural correction | 13.01 mV |
-| Curve fitted to all past sweeps | 29.88 mV |
+| Previous reading at the same step | **9.89 mV** |
+| Curve fitted to the previous sweep | 10.13 mV |
+| Previous reading + neural correction | 12.22 mV |
+| Previous curve + neural correction | 13.01 mV |
+| Curve fitted to all earlier sweeps | 29.88 mV |
 
-The notebook shows the five experiments, a check for leakage, and a separate replay of the original PEM2 scores. Run all cells with Python 3.12, NumPy, pandas, matplotlib and scikit-learn (tested with 1.8.0). The Streamlit app displays a summary. Its original PEM2 predictor below still uses the fixed Phase 5 models.
+The [Experiments Notebook](notebooks/Experiments.ipynb) includes the Python code, Tamil explanations, charts and results. These are repeated measurements from one campaign. Voltage alone cannot establish the cause of a change.
 
-The [1,080 readings](sweeps.csv) come from [Nguyen, Sera, Gorji, Love & Walker (2026), Mendeley Data V2](https://doi.org/10.17632/93jz2rgy4d.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We combined the Phase 3 splits and kept steps 1–30. This is an exploratory comparison on previously inspected sweeps from one campaign. Voltage changes alone cannot establish a fault.
+### Why the app also shows three fixed models
 
-## Phase 7 · Run the voltage explorer
+The original [PEM2 comparison](docs/06-model-comparison.md) asks how well current alone predicts voltage. It keeps the models fixed for cycles 7 and 8. The simplified physics curve, plain neural network and physics-informed network each averaged about 41 mV error. Reusing cycle 6 gave 19.95 mV. The four-cell experiment above updates history after each cycle, so its scores answer a different question.
 
-[Dashboard screenshot](preview.png) · [Tamil walkthrough and Windows setup](PHASE7.md) · [Streamlit code](app.py)
+## Find a file
 
-From the repository root, use Python 3.12 in a virtual environment.
+| Folder | Contents |
+|---|---|
+| [notebooks/](notebooks/) | Executed notebook and its Python dependencies |
+| [src/](src/) | Voltage equations, data preparation, calibration, training and evaluation |
+| [tests/](tests/) | Unit tests, training checks and Streamlit interaction tests |
+| [data/](data/) | [1,080 measured readings](data/sweeps.csv) and [60 PEM2 predictions](data/pem2_results.csv) |
+| [models/](models/) | Trained weights and scaling parameters used by the demo |
+| [docs/](docs/) | Seven Tamil walkthroughs, [charts](docs/figures/) and [screenshots](docs/screenshots/) |
+
+## Run locally
+
+Use Python 3.12 in a virtual environment. Run these commands from the repository root. The [Streamlit entry point](app.py) loads the bundled model and CSV files immediately.
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Start at Cycle 7, step 21 or enter a custom current from 0.1 to 3 A. The app loads the bundled PEM2 model snapshot and the 60 recorded test points. No dataset download or training is required. Local retraining leaves the demo snapshot unchanged.
+[Windows setup in Tamil](docs/07-streamlit-demo.md) · [Open the notebook in Colab](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb)
 
-![PEM2 voltage explorer showing the three model predictions and measured voltage](preview.png)
+<details>
+<summary>Run the notebook locally, run tests or reproduce the fixed PEM2 models</summary>
 
-## Phases 5 and 6 · Neural networks and test results
-
-[Training walkthrough in Tamil](PHASE5.md) · [Comparison in Tamil](PHASE6.md) · [60 predictions](pem2_results.csv)
-
-For PEM2, the simplified physics-informed network scored **41.015 mV MAE** on Cycles 7 and 8. The plain network scored **41.023 mV** and the calibrated curve **41.021 mV**. These differences were small. With access to the prior sweep, repeating Cycle 6 by step scored **19.946 mV**. The current-only models all underestimated the later voltages.
-
-![PEM2 prediction error on Cycles 7 and 8](comparison.svg)
-
-## Phase 4 · PEM2 calibration
-
-[Worked example and results in Tamil](PHASE4.md) · [Python](calibrate.py)
-
-On Cycle 6, a simplified current-only curve had **21.12 mV MAE**. Reusing the previous sweep at matching steps gave **4.87 mV MAE**. These are exploratory validation results for one cell. The full Phase 2 model still needs operating conditions and active area.
-
-## Phase 3 · Experimental readings
-
-[Short Tamil notes](PHASE3.md) · [Data script](prepare_iv.py) · [Source and licence](https://doi.org/10.17632/93jz2rgy4d.2)
-
-Run `python prepare_iv.py --download` once with curl available, then `python -m unittest`. Start with PEM2 in `data/processed/train.csv`. The data script uses amperes. The Phase 2 model needs current density, so check the active area before connecting them.
-
-## Phase 2 · Single-cell electrochemistry
-
-[Read the Tamil walkthrough and worked example](PHASE2.md) · [Model](physics.py) · [Tests](test_physics.py)
-
-Run `python physics.py` and `python -m unittest -v` with Python 3.9+ from the repository root. The Phase 2 example itself uses only the standard library. At 1 A/cm², 25 °C and 1 bar per gas, the illustrative model gives **1.85262 V**. The parameters still need experimental calibration.
-
-![Illustrative polarization curve and individual voltage components](polarization.svg)
-
-## Phase 1 · Understand the target
-
-An engineer comparing measured and expected cell voltage needs a reference at comparable operating conditions. Start with a fixed-temperature, fixed-pressure example. Input is current density (A/cm²). Target is measured cell voltage (V). Keep the target out of the predictor. A stack voltage needs separate treatment.
-
-This teaching example uses invented coefficients. No experimental data, trained network or diagnostic threshold is included.
-
-## Before training
-
-Confirm dataset provenance, usage rights, timestamps, cell identity, active area, operating conditions and units. Split chronologically before fitting parameters. Compare physics, neural and hybrid models on the same held-out rows using MAE and RMSE in volts. Reserve the test set for final evaluation.
-
-[Background on cell voltage and losses](https://www.mdpi.com/1996-1073/16/8/3379)
-
-## Reproduce training and evaluation with Python 3.12
-
-From the repository root, run the following commands. The full test suite also imports the Streamlit app. Skip the download when the processed CSVs already exist.
+Install the notebook dependencies and select that environment in your Jupyter editor. Open `notebooks/Experiments.ipynb` and choose **Run All**. Its input files are included.
 
 ```sh
-python -m pip install -r requirements.txt
-python prepare_iv.py --download
-python calibrate.py
-python networks.py
-python compare.py
-python -m unittest -v
+python -m pip install -r notebooks/requirements.txt
+python -m unittest discover -s tests -v
 ```
 
-[Phase 1 · Tamil walkthrough and review questions](PHASE1.md)
+For a full rebuild, the data preparation command uses curl to download the original archive once and verify its SHA-256. Omit `--download` if the archive is already present. Generated files stay under `data/processed/`. Retraining leaves the bundled demo weights unchanged.
+
+```sh
+python -m src.prepare_data --download
+python -m src.calibrate_curve
+python -m src.neural_models
+python -m src.evaluate_models
+```
+
+</details>
+
+## Data credit
+
+[Nguyen, Sera, Gorji, Love & Walker (2026), Mendeley Data V2](https://doi.org/10.17632/93jz2rgy4d.2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected the first 30 descending steps of each sweep and added model predictions. The full electrochemical example uses illustrative parameters because active area, temperature and gas partial pressures remain unverified.

@@ -33,11 +33,11 @@ Split session order-ஐப் பயன்படுத்துகிறது. 
 Repo folder-ல் Python 3.9+ மற்றும் curl இருந்தால் முதல் முறை மட்டும் download பண்ணுங்க.
 
 ```powershell
-py prepare_iv.py --download
+py -m src.prepare_data --download
 py -m unittest
 ```
 
-மறுபடியும் run செய்ய `py prepare_iv.py` போதும். Download பிரச்சனை என்றால் source page-ன் Download All ZIP-ஐ `py prepare_iv.py --archive path/to/download.zip` என்று கொடுக்கலாம். Script hash verify பண்ணும்.
+மறுபடியும் run செய்ய `py -m src.prepare_data` போதும். Download பிரச்சனை என்றால் source page-ன் Download All ZIP-ஐ `py -m src.prepare_data --archive path/to/download.zip` என்று கொடுக்கலாம். Script hash verify பண்ணும்.
 
 `data/processed/train.csv` திறந்து cell = PEM2 filter பண்ணிப் பாருங்க. Validation, test CSVs, all_active_steps.csv, audit.csv, summary.json இதே folder-ல் இருக்கும்.
 

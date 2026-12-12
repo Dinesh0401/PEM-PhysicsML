@@ -14,7 +14,7 @@ Current மட்டும் தெரிந்தால் cell size தெர
 - Active area A = 50 cm²
 - Current density j = I / A = 1 A/cm²
 
-அதே 50 A-க்கு area 100 cm² என்றால் j = 0.5 A/cm². அதனால் pem.py-ல் predict_voltage() க்கு 50 என்று நேரடியாகக் கொடுக்கக்கூடாது. இந்த function ஏற்கெனவே கணக்கிட்ட j-ஐ வாங்கும்.
+அதே 50 A-க்கு area 100 cm² என்றால் j = 0.5 A/cm². அதனால் src/linear_baseline.py-ல் predict_voltage() க்கு 50 என்று நேரடியாகக் கொடுக்கக்கூடாது. இந்த function ஏற்கெனவே கணக்கிட்ட j-ஐ வாங்கும்.
 
 ## 3. Estimate எப்படி வருது?
 
@@ -28,7 +28,7 @@ Real cell-ல reaction நடக்கத் தேவையான reversible vo
 
 ## 4. Code-ஐ trace பண்ணுவோம்
 
-Repo folder-ல் Windows terminal திறந்து `py pem.py` run பண்ணுங்க. இரண்டாவது row-ஐப் பாருங்க.
+Repo folder-ல் Windows terminal திறந்து `py -m src.linear_baseline` run பண்ணுங்க. இரண்டாவது row-ஐப் பாருங்க.
 
 1. Loop-ல் j = 1.0, measured = 1.74 கிடைக்கும்.
 2. predict_voltage(1.0) கணக்கு 1.50 + 0.20 × 1 = 1.70 V.
@@ -39,7 +39,7 @@ Repo folder-ல் Windows terminal திறந்து `py pem.py` run பண
 
 ## 5. எப்படி verify பண்றோம்?
 
-`py -m unittest -v` run பண்ணுங்க. test_pem.py-ல் 5 checks இருக்கு. Hand calculation, slope, residual sign, invalid current density, missing voltage. Decimal rounding காரணமாக assertAlmostEqual பயன்படுத்துறோம்.
+`py -m unittest -v` run பண்ணுங்க. tests/test_linear_baseline.py-ல் 5 checks இருக்கு. Hand calculation, slope, residual sign, invalid current density, missing voltage. Decimal rounding காரணமாக assertAlmostEqual பயன்படுத்துறோம்.
 
 **நீங்களே முயற்சி பண்ணுங்க.** j = 1.25 A/cm², measured = 1.72 V. முதலில் கையால் கணக்கிடுங்க.
 
