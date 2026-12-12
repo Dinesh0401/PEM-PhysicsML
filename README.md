@@ -2,6 +2,14 @@
 
 Can a physics-informed model predict the voltage of a single proton exchange membrane (PEM) electrolyzer cell more accurately than a calibrated physics baseline on later measurements?
 
+## Phase 2 · Single-cell electrochemistry
+
+[Read the Tamil walkthrough and worked example](PHASE2.md) · [Model](physics.py) · [Tests](test_physics.py)
+
+Run `python physics.py` and `python -m unittest -v` with Python 3.9+ from the repository root. No external packages are required. At 1 A/cm², 25 °C and 1 bar per gas, the illustrative model gives **1.85262 V**. The parameters still need experimental calibration.
+
+![Illustrative polarization curve and individual voltage components](polarization.svg)
+
 ## Phase 1 · Understand the target
 
 An engineer comparing measured and expected cell voltage needs a reference at comparable operating conditions. Start with a fixed-temperature, fixed-pressure example. Input is current density (A/cm²). Target is measured cell voltage (V). Keep the target out of the predictor. A stack voltage needs separate treatment.
