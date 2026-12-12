@@ -2,6 +2,14 @@
 
 Can a physics-informed model predict the voltage of a single proton exchange membrane (PEM) electrolyzer cell more accurately than a calibrated physics baseline on later measurements?
 
+## Phases 5 and 6 · Neural networks and test results
+
+[Training walkthrough in Tamil](PHASE5.md) · [Comparison in Tamil](PHASE6.md) · [60 predictions](pem2_results.csv)
+
+For PEM2, the simplified physics-informed network scored **41.015 mV MAE** on Cycles 7 and 8. The plain network scored **41.023 mV** and the calibrated curve **41.021 mV**. These differences were small. With access to the prior sweep, repeating Cycle 6 by step scored **19.946 mV**. The current-only models all underestimated the later voltages.
+
+![PEM2 prediction error on Cycles 7 and 8](comparison.svg)
+
 ## Phase 4 · PEM2 calibration
 
 [Worked example and results in Tamil](PHASE4.md) · [Python](calibrate.py)
@@ -36,12 +44,14 @@ Confirm dataset provenance, usage rights, timestamps, cell identity, active area
 
 ## Run locally with Python 3.9+
 
-From the repository root, run the following commands. Phase 4 and its tests require NumPy. Skip the download when the processed CSVs already exist.
+From the repository root, run the following commands. Phases 4–6 and the test suite require NumPy. Skip the download when the processed CSVs already exist.
 
 ```sh
 python -m pip install -r requirements.txt
 python prepare_iv.py --download
 python calibrate.py
+python networks.py
+python compare.py
 python -m unittest -v
 ```
 
