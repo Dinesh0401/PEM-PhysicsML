@@ -1,6 +1,26 @@
 # PEM-PhysicsML
 
-Can a physics-informed model predict the voltage of a single proton exchange membrane (PEM) electrolyzer cell more accurately than a calibrated physics baseline on later measurements?
+**Can the last voltage reading help predict the next one?**
+
+At about 1 A, one PEM electrolyzer cell needed 1.688 V initially and 1.754 V by the eighth cycle. We tested five ways to estimate the next voltage.
+
+[Try the app](https://pem-physicsml.streamlit.app/) · [Read the Python notebook with Tamil notes](PEM_Experiments.ipynb) · [Run in Colab](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/PEM_Experiments.ipynb)
+
+## Phases 8–10 · The previous reading helped
+
+Across four cells, the lowest mean absolute error came from repeating the previous reading at the same sweep step. We updated the history before predicting each cycle from 3 through 8, with 30 measurements per cell per cycle. Each method made 720 predictions.
+
+| Method | Average absolute error |
+|---|---:|
+| Last reading | **9.89 mV** |
+| Curve fitted to the last sweep | 10.13 mV |
+| Last reading + neural correction | 12.22 mV |
+| Last curve + neural correction | 13.01 mV |
+| Curve fitted to all past sweeps | 29.88 mV |
+
+The notebook shows the five experiments, a check for leakage, and a separate replay of the original PEM2 scores. Run all cells with Python 3.12, NumPy, pandas, matplotlib and scikit-learn (tested with 1.8.0). The Streamlit app displays a summary. Its original PEM2 predictor below still uses the fixed Phase 5 models.
+
+The [1,080 readings](sweeps.csv) come from [Nguyen, Sera, Gorji, Love & Walker (2026), Mendeley Data V2](https://doi.org/10.17632/93jz2rgy4d.2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We combined the Phase 3 splits and kept steps 1–30. This is an exploratory comparison on previously inspected sweeps from one campaign. Voltage changes alone cannot establish a fault.
 
 ## Phase 7 · Run the voltage explorer
 
