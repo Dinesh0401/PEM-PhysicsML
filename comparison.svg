@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="485" viewBox="0 0 1000 485" role="img"><title>PEM2 test error. The previous sweep had less than half the MAE of the neural models.</title><rect width="1000" height="485" fill="#f7f9fb"/><g fill="#142f43" font-family="DejaVu Sans, sans-serif">
+<text x="34" y="42" font-size="26" font-weight="700" fill="#142f43" text-anchor="start">PEM2    /    Voltage prediction on later cycles</text>
+<text x="34" y="71" font-size="16" font-weight="400" fill="#566b80" text-anchor="start">Cycles 7 and 8    ·    30 readings per sweep    ·    No refitting between cycles</text>
+<path d="M34 94L966 94" stroke="#d6dfe5"/>
+<text x="34" y="129" font-size="19" font-weight="700" fill="#142f43" text-anchor="start">Mean absolute error (mV)</text>
+<text x="34" y="154" font-size="15" font-weight="400" fill="#566b80" text-anchor="start">Shorter bars indicate lower error.</text>
+<text x="34" y="201" font-size="15" font-weight="400" fill="#142f43" text-anchor="start">Physics curve</text>
+<rect x="164" y="182" width="209.205" height="26" rx="3" fill="#566b80"/>
+<text x="383.2046226348428" y="201" font-size="16" font-weight="700" fill="#566b80" text-anchor="start">41.021</text>
+<text x="34" y="257" font-size="15" font-weight="400" fill="#142f43" text-anchor="start">Plain NN</text>
+<rect x="164" y="238" width="209.218" height="26" rx="3" fill="#566b80"/>
+<text x="383.2178680290416" y="257" font-size="16" font-weight="700" fill="#566b80" text-anchor="start">41.023</text>
+<text x="34" y="313" font-size="15" font-weight="400" fill="#142f43" text-anchor="start">PINN</text>
+<rect x="164" y="294" width="209.174" height="26" rx="3" fill="#235492"/>
+<text x="383.1740485234004" y="313" font-size="16" font-weight="700" fill="#235492" text-anchor="start">41.015</text>
+<text x="34" y="369" font-size="15" font-weight="400" fill="#142f43" text-anchor="start">Repeat Cycle 6</text>
+<rect x="164" y="350" width="101.723" height="26" rx="3" fill="#007365"/>
+<text x="275.7226070038911" y="369" font-size="16" font-weight="700" fill="#007365" text-anchor="start">19.946</text>
+<path d="M479 115L479 401" stroke="#d6dfe5"/>
+<text x="511" y="129" font-size="19" font-weight="700" fill="#142f43" text-anchor="start">PINN underprediction (mV)</text>
+<text x="511" y="154" font-size="15" font-weight="400" fill="#566b80" text-anchor="start">Measured voltage minus predicted voltage</text>
+<path d="M546 373.0L945 373.0" stroke="#d6dfe5"/>
+<text x="534" y="378.0" font-size="14" font-weight="400" fill="#566b80" text-anchor="end">0</text>
+<path d="M546 327.0L945 327.0" stroke="#d6dfe5"/>
+<text x="534" y="332.0" font-size="14" font-weight="400" fill="#566b80" text-anchor="end">20</text>
+<path d="M546 281.0L945 281.0" stroke="#d6dfe5"/>
+<text x="534" y="286.0" font-size="14" font-weight="400" fill="#566b80" text-anchor="end">40</text>
+<path d="M546 235.0L945 235.0" stroke="#d6dfe5"/>
+<text x="534" y="240.0" font-size="14" font-weight="400" fill="#566b80" text-anchor="end">60</text>
+<path d="M546 189.0L945 189.0" stroke="#d6dfe5"/>
+<text x="534" y="194.0" font-size="14" font-weight="400" fill="#566b80" text-anchor="end">80</text>
+<text x="546" y="395" font-size="14" font-weight="400" fill="#566b80" text-anchor="middle">0</text>
+<text x="679" y="395" font-size="14" font-weight="400" fill="#566b80" text-anchor="middle">1</text>
+<text x="812" y="395" font-size="14" font-weight="400" fill="#566b80" text-anchor="middle">2</text>
+<text x="945" y="395" font-size="14" font-weight="400" fill="#566b80" text-anchor="middle">3</text>
+<text x="745" y="417" font-size="14" font-weight="400" fill="#566b80" text-anchor="middle">Current (A)</text>
+<polyline points="945.0,228.5 931.6,235.4 918.4,239.1 905.2,244.7 891.8,242.3 878.5,245.2 865.3,250.5 851.8,254.4 838.8,259.3 825.5,265.3 812.1,267.9 798.8,273.5 785.4,269.5 771.9,272.4 758.5,276.2 745.1,276.2 732.2,278.1 718.6,279.3 705.5,278.2 692.3,279.8 679.4,304.1 665.5,306.6 652.4,311.1 639.0,313.4 625.7,320.9 612.1,326.6 598.9,326.4 585.6,333.5 572.8,328.9 559.6,329.7" fill="none" stroke-width="2.6" stroke="#235492"/>
+<text x="550" y="186" font-size="14" font-weight="700" fill="#235492" text-anchor="start">Cycle 7</text>
+<polyline points="945.0,196.7 931.6,203.6 918.5,211.4 905.1,218.1 891.7,227.3 878.6,237.9 865.1,243.8 851.6,250.6 838.5,257.2 825.2,263.2 811.9,268.0 798.3,273.7 785.5,271.7 772.4,276.4 758.5,279.8 745.2,281.5 732.1,283.3 718.6,285.2 705.8,286.6 692.6,287.2 678.9,303.8 665.8,306.4 652.6,310.2 639.0,315.1 625.5,321.3 612.6,327.7 599.6,326.7 585.8,331.3 572.6,330.2 559.6,327.4" fill="none" stroke-width="2.6" stroke="#b04c1d"/>
+<text x="642" y="186" font-size="14" font-weight="700" fill="#b04c1d" text-anchor="start">Cycle 8</text>
+<path d="M34 433L966 433" stroke="#d6dfe5"/>
+<text x="34" y="462" font-size="16" font-weight="400" fill="#566b80" text-anchor="start">Repeat Cycle 6 uses a prior voltage at each step. The other models use current alone.</text>
+</g></svg>
