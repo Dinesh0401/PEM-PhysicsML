@@ -1,4 +1,4 @@
-# PEM-PhysicsML — Technical Project Review
+# PEM-PhysicsML 
 
 **Dinesh S J | Physics-informed machine learning | Research prototype**
 
