@@ -2,7 +2,7 @@
 
 **Can the last voltage reading help predict the next one?**
 
-[**Launch live demo**](https://pem-physicsml.streamlit.app/) · [**Experiments Notebook**](notebooks/Experiments.ipynb) · [**Run in Colab**](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb) · [Screenshots](docs/screenshots/) · [Tamil notes](docs/)
+[**Launch live demo**](https://pem-physicsml.streamlit.app/) · [**Experiments Notebook**](notebooks/Experiments.ipynb) · [**Run in Colab**](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb) · [Screenshots](docs/screenshots/) · [**Technical project review**](docs/PROJECT_REVIEW.md)
 
 A proton exchange membrane (PEM) electrolyzer uses electricity to split water into hydrogen and oxygen. At about 1 A, the same cell needed **1.688 V** at the start of the study and **1.754 V** by cycle 8. We compared five ways to predict the next voltage at a similar current.
 
@@ -28,11 +28,11 @@ A proton exchange membrane (PEM) electrolyzer uses electricity to split water in
 | Previous curve + neural correction | 13.01 mV |
 | Curve fitted to all earlier sweeps | 29.88 mV |
 
-The [Experiments Notebook](notebooks/Experiments.ipynb) includes the Python code, Tamil explanations, charts and results. These are repeated measurements from one campaign. Voltage alone cannot establish the cause of a change.
+The [Experiments Notebook](notebooks/Experiments.ipynb) includes the Python code, charts, and experimental results. These are repeated measurements from one campaign. Voltage alone cannot establish the cause of a change.
 
 ### Why the app also shows three fixed models
 
-The original [PEM2 comparison](docs/06-model-comparison.md) asks how well current alone predicts voltage. It keeps the models fixed for cycles 7 and 8. The simplified physics curve, plain neural network and physics-informed network each averaged about 41 mV error. Reusing cycle 6 gave 19.95 mV. The four-cell experiment above updates history after each cycle, so its scores answer a different question.
+The original [PEM2 comparison](docs/PROJECT_REVIEW.md#6-experiment-a--fixed-current-only-models) asks how well current alone predicts voltage. It keeps the models fixed for cycles 7 and 8. The simplified physics curve, plain neural network and physics-informed network each averaged about 41 mV error. Reusing cycle 6 gave 19.95 mV. The four-cell experiment above updates history after each cycle, so its scores answer a different question.
 
 ## Find a file
 
@@ -43,7 +43,7 @@ The original [PEM2 comparison](docs/06-model-comparison.md) asks how well curren
 | [tests/](tests/) | Unit tests, training checks and Streamlit interaction tests |
 | [data/](data/) | [1,080 measured readings](data/sweeps.csv) and [60 PEM2 predictions](data/pem2_results.csv) |
 | [models/](models/) | Trained weights and scaling parameters used by the demo |
-| [docs/](docs/) | Seven Tamil walkthroughs, [charts](docs/figures/) and [screenshots](docs/screenshots/) |
+| [docs/](docs/) | [Technical project review](docs/PROJECT_REVIEW.md), [charts](docs/figures/) and [screenshots](docs/screenshots/) |
 
 ## Run locally
 
@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-[Windows setup in Tamil](docs/07-streamlit-demo.md) · [Open the notebook in Colab](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb)
+[Reproduction guide](docs/PROJECT_REVIEW.md#10-reproducibility) · [Open the notebook in Colab](https://colab.research.google.com/github/Dinesh0401/PEM-PhysicsML/blob/main/notebooks/Experiments.ipynb)
 
 <details>
 <summary>Run the notebook locally, run tests or reproduce the fixed PEM2 models</summary>

@@ -1,4 +1,4 @@
-"""Phase 2. Steady-state, single-cell PEM teaching model. See docs/02-electrochemistry.md."""
+"""Phase 2. Steady-state, single-cell PEM teaching model. See docs/PROJECT_REVIEW.md."""
 from dataclasses import dataclass
 from math import asinh, isfinite, log
 
